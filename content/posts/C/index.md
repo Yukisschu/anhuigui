@@ -85,7 +85,7 @@ The graph representing the above process is depicted in [Figure 1](candidate-gra
 The crucial steps in the Tideman method include 6 functions: `vote`, `record_preferences`,`add_pairs`, `sort_pairs`, `lock_pairs`, and `print_winner`.
 -->
 
-The crucial steps in the Tideman method include 6 functions: `vote`, `record_preferences`,`add_pairs`, `sort_pairs`, `lock_pairs`, and `print_winner`.[^3]
+The crucial steps in the Tideman method include 6 functions: `vote`, `record_preferences`,`add_pairs`, `sort_pairs`, `lock_pairs`, and `print_winner` [^3].
 
 ### 2.1. Record Votes
 The `vote` function collects ballots from voters and ensures their validity by verifying if the names appear in the `candidate` list. Afterwards, it proceeds to record the votes.
