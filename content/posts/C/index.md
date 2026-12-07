@@ -13,10 +13,12 @@ The adjacency matrix is a square matrix used to represent a finite graph in grap
 
 This article will first introduce the background of the **Tideman algorithm** to enable readers who are not yet familiar with this method to build a comprehensive understanding of the context. Subsequently, it will demonstrate all the main functions of this algorithm. If you are already comfortable with the prerequisite concepts of Tideman, please feel free to jump to the [core discussion part](#chapter-2-4) directly. 
 
+
+<!--
 All the code is shared on Github, please feel free to try it out:
 
 {{< github repo="Yukisschu/tideman_algorithm" >}}
-
+-->
 
 ## 1. Background of the Tideman Electoral System
 
@@ -83,7 +85,11 @@ The graph representing the above process is depicted in [Figure 1](candidate-gra
 
 
 ## 2. Build the Tideman Electoral System in C
+<!--
 The crucial steps in the Tideman method include 6 functions: `vote`, `record_preferences`,`add_pairs`, `sort_pairs`, `lock_pairs`, and `print_winner`.
+-->
+
+The crucial steps in the Tideman method include 6 functions: `vote`, `record_preferences`,`add_pairs`, `sort_pairs`, `lock_pairs`, and `print_winner`.[^3]
 
 ### 2.1. Record Votes
 The `vote` function collects ballots from voters and ensures their validity by verifying if the names appear in the `candidate` list. Afterwards, it proceeds to record the votes.
@@ -173,7 +179,7 @@ This is the most fun part of this algorithm! After exploring together with Juju,
 
 
 #### 2.4.1. Adjacency List Method 
-An **adjacency list** is a data structure used to represent a finite [graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics) "Graph (discrete mathematics)"). Each list within an adjacency list describes the set of neighbours of a particular [vertex](https://en.wikipedia.org/wiki/Vertex_(graph_theory) "Vertex (graph theory)") in the graph [^3]. 
+An **adjacency list** is a data structure used to represent a finite [graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics) "Graph (discrete mathematics)"). Each list within an adjacency list describes the set of neighbours of a particular [vertex](https://en.wikipedia.org/wiki/Vertex_(graph_theory) "Vertex (graph theory)") in the graph [^4]. 
 
 In the context of Tideman, new pairs are locked in the order of sorted rankings, while ensuring that the newly locked-in pairs do not create a cycle. Transitioning to the concept of the adjacency list, to prevent the creation of cycles with newly added pairs, the following steps should be taken:
 1. Link all existing pairs. For instance, if we have pairs {c, b} and {b, a}, we should also link {c, a}. Therefore, [Figure 1.](candidate-graph.png) can be described by the set of adjacency lists: `{c -> [b, a], b -> [a], a -> []}` as shown in [Figure 2](adjacency-list.png).
@@ -264,7 +270,7 @@ void lock_pairs(void)
 -->
 
 #### 2.4.2. Adjacency Matrix Method
-The adjacency matrix is a [square matrix](https://en.wikipedia.org/wiki/Square_matrix "Square matrix") used to represent a finite [graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics) "Graph (discrete mathematics)"). The elements of the [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics) "Matrix (mathematics)") are boolean variables indicating whether pairs of [vertices](https://en.wikipedia.org/wiki/Vertex_(graph_theory) "Vertex (graph theory)") are [adjacent](https://en.wikipedia.org/wiki/Neighbourhood_(graph_theory) "Neighbourhood (graph theory)") in the graph [^4]. This concise representation allows the adjacency matrix to portray the graph straightforwardly. However, for a sparse graph, an adjacency matrix may require more space compared to an adjacency list since it also allocates space to nonexistent edges.
+The adjacency matrix is a [square matrix](https://en.wikipedia.org/wiki/Square_matrix "Square matrix") used to represent a finite [graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics) "Graph (discrete mathematics)"). The elements of the [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics) "Matrix (mathematics)") are boolean variables indicating whether pairs of [vertices](https://en.wikipedia.org/wiki/Vertex_(graph_theory) "Vertex (graph theory)") are [adjacent](https://en.wikipedia.org/wiki/Neighbourhood_(graph_theory) "Neighbourhood (graph theory)") in the graph [^5]. This concise representation allows the adjacency matrix to portray the graph straightforwardly. However, for a sparse graph, an adjacency matrix may require more space compared to an adjacency list since it also allocates space to nonexistent edges.
 
 The concept of building the Tideman algorithm using the adjacency matrix is similar to that of the adjacency list: lock every new pair that will not create a cycle in `locked`, and then connect all the links for the newly added pair in an adjacency matrix. 
 <p align="center">
@@ -303,7 +309,7 @@ void lock_pairs(void)
 #### 2.4.3. Bitwise Operation Method
 Although the adjacency matrix is very straightforward, a concern arises when applying it to a graph with sparse connections, resulting in a matrix predominantly filled with `0` and a scarcity of `1`. To optimise memory usage and reduce the average running time that the algorithm takes to find the winners, bitwise operations are incorporated in this section.
 
-A **bitwise operation** operates on a [bit string](https://en.wikipedia.org/wiki/Bit_string "Bit string"), a [bit array](https://en.wikipedia.org/wiki/Bit_array "Bit array") or a [binary numeral](https://en.wikipedia.org/wiki/Binary_numeral_system "Binary numeral system") (considered as a bit string) at the level of its individual [bits](https://en.wikipedia.org/wiki/Bit "Bit") [^5]. Bitwise operations commonly use less power because of the reduced use of resources [^6]. Here is the list of all the bitwise operators with examples.
+A **bitwise operation** operates on a [bit string](https://en.wikipedia.org/wiki/Bit_string "Bit string"), a [bit array](https://en.wikipedia.org/wiki/Bit_array "Bit array") or a [binary numeral](https://en.wikipedia.org/wiki/Binary_numeral_system "Binary numeral system") (considered as a bit string) at the level of its individual [bits](https://en.wikipedia.org/wiki/Bit "Bit") [^6]. Bitwise operations commonly use less power because of the reduced use of resources [^7]. Here is the list of all the bitwise operators with examples.
 - `&`  **Bitwise AND**: Conduct AND on every bit of two numbers.<br>
     `int result = 5 & 3; // 101 & 011 -> 001`
 - `|`  **Bitwise OR**: Conduct OR on every bit of two numbers.<br>
@@ -415,7 +421,9 @@ void find_winners(void)
 
 ```
 
+<!--
 This article discussed how to apply bitwise operation in Tideman voting algorithm. As one of many ways of implementing this algorithm, I hope it is straightforward, entertaining, and helpful. Also, a big thanks to Juju for making the exploration journey so much fun, and CS50 staff for bringing us such an amazing [exercise](https://cs50.harvard.edu/x/2020/psets/3/tideman/)!
+-->
 
 <div style="display:flex; gap:6px">
 {{< badge >}} tideman {{< /badge >}}
@@ -438,9 +446,10 @@ This article discussed how to apply bitwise operation in Tideman voting algorith
 
 [^1]: Tideman, T. N. (1987). Independence of clones as a criterion for voting rules. _Social Choice and Welfare_, _4_, 185-206.
 [^2]: Schulze, M. (2011). A new monotonic, clone-independent, reversal symmetric, and condorcet-consistent single-winner election method. _Social choice and Welfare_, _36_, 267-303.
-[^3]: https://en.wikipedia.org/wiki/Adjacency_list
-[^4]: https://en.wikipedia.org/wiki/Adjacency_matrix
-[^5]: https://en.wikipedia.org/wiki/Bitwise_operation
-[^6]: "CMicrotek Low-power Design Blog". CMicrotek. Retrieved 2015-08-12.
+[^3]: CS50. (2020). _Tideman_. Harvard University. https://cs50.harvard.edu/x/2020/psets/3/tideman/
+[^4]: https://en.wikipedia.org/wiki/Adjacency_list
+[^5]: https://en.wikipedia.org/wiki/Adjacency_matrix
+[^6]: https://en.wikipedia.org/wiki/Bitwise_operation
+[^7]: "CMicrotek Low-power Design Blog". CMicrotek. Retrieved 2015-08-12.
 
 
