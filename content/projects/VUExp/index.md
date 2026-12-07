@@ -2,7 +2,7 @@
 title = 'Exploring the Impact of Colour on Memories: Feedback for a Brain and Behaviour Experiment'
 date = 2024-04-03T17:36:18+01:00
 tags = ['brain and behaviour', 'mental recall', 'project', 'experiment']
-draft = false
+draft = true
 +++
 
 Today, I participated in a brain and behaviour experiment examining short-term and long-term memories for briefly flashed images with a short stimulus presentation time lasting 50 ms, as well as the impact of colour on the memorisation results. During the experiment, I was asked to recognise if any of the grayscale pictures in the test set (160 pairs for short-term and 480 pairs for long-term) had been presented in the previous colour picture sets; coloured dots were randomly given in between as a hint. My results are 100% accuracy for the first set of short-term trial tests, 90% accuracy for formal short-term memory tests, and 75% accuracy for long-term memory tests on average.
