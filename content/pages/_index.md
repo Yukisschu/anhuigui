@@ -18,6 +18,7 @@ sharingLinks : false
 
 ---
 
+<!--
 Hi!:waving_hand: My name is Anhui Gui. I graduated with an Msc degree (cum laude) in <em>Business Administration: Digital Business</em> from the [University of Amsterdam](https://www.uva.nl/en). Previously, I studied <em>Computer Science: Financial Big Data Analysis</em> (for 1 year), <em>International Economics and Trade</em>, and <em>Accounting: CPA</em> during bachelor's studies at [Jiangxi University of Finance and Economics](https://en.wikipedia.org/wiki/Jiangxi_University_of_Finance_and_Economics).
 
 I really love programming. Therefore, I am always on the journey of exploration and trying to share my code and ideas whenever possible. I also hope that I can bring some positive impact to our world by applying my knowledge and skills in my research.
@@ -29,6 +30,13 @@ I really love programming. Therefore, I am always on the journey of exploration 
 - Red pandas are too cute 
 - Keen on baking and reading
 - An enthusiastic video gamer (Dota2)
+-->
+
+Hi! :waving_hand: I'm Anhui. My academic background spans computer science, economics, accounting (CPA), and data science.
+
+I am always curious about new things and enjoy exploring the world with an open mind. In my spare time, you'll find me reading, baking, wandering somewhere new, or playing Dota 2 (it rhymes!).
+
+
 
 <h3>My Inspirational Words of Motivation:</h3>
 {{< lead >}}
