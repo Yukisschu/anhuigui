@@ -6,6 +6,8 @@ description: "Record and share."
 Hi! Welcome to my website! 
 :smiling_face_with_open_hands:<br>
 {{< /lead >}}
+
+<!--
 My name is Anhui Gui, and I am currently a Research Master’s student in Business Data Science at the Tinbergen Institute. I created this website to share what I love, capture some Eureka moments, and record my daily footsteps of learning and living. You can explore the [projects]({{< ref "projects" >}}) to take a look at the projects I have done or am currently working on. There are also some [summaries]({{< ref "posts" >}}) covering topics such as `data science`, `git`, `algorithms`, which I believe might be fun or useful. You can also explore via [Tags]({{< ref "tags" >}}) to help you easily find topics that align with your interests.<br>
 
 
@@ -25,6 +27,8 @@ My name is Anhui Gui, and I am currently a Research Master’s student in Busine
     </button>
   </span>
 </div>
+-->
+
 
 <!--
 <p align="center"> 
